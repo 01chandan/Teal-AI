@@ -1,15 +1,13 @@
 // Import the OpenAI library
 import OpenAI from "openai";
 
-const API_KEY = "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";
+const API_KEY = process.env.GEMINI_API_KEY;
 
 if (!API_KEY) {
   console.error("Error: PERPLEXITY_API_KEY environment variable not set.");
   process.exit(1);
 }
 
-// Initialize the Perplexity client
-// The Perplexity API is compatible with the OpenAI SDK,
 // so we use the OpenAI client but point it to the Perplexity API endpoint.
 const perplexity = new OpenAI({
   apiKey: API_KEY,

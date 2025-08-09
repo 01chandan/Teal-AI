@@ -35,8 +35,8 @@ function writeFile({ filePath, content }) {
     return `Error writing file: ${error.message}`;
   }
 }
+// Default to current directory
 function listFiles({ directoryPath = "." }) {
-  // Default to current directory
   console.log(`Listing files in: ${directoryPath}`);
   try {
     const files = fs.readdirSync(directoryPath);
@@ -48,8 +48,7 @@ function listFiles({ directoryPath = "." }) {
 function createDirectory({ directoryPath }) {
   console.log(`Creating directory: ${directoryPath}`);
   try {
-    // The 'recursive: true' option creates parent directories if they don't exist.
-    // This is crucial for creating nested folders.
+    // creating nested folders.
     if (!fs.existsSync(directoryPath)) {
       fs.mkdirSync(directoryPath, { recursive: true });
       return `Directory '${directoryPath}' created successfully.`;
@@ -232,17 +231,14 @@ async function main() {
 
     // Start a chat session
     const chat = model.startChat();
-
-    // A more powerful prompt to demonstrate the new capabilities
     const prompt =
       "create a new folder in this project weather_app and make a small weather app which have delhi, haryana, and noida weatehr info using html, css and javascript";
     console.log(`User Prompt: ${prompt}\n`);
 
-    // await chat.sendMessage(SYSTEM_PROMPT);
     // Send the prompt to the model
     let result = await chat.sendMessage(prompt);
 
-    // --- 4. Tool-Calling Loop ---
+    // Tool-Calling Loop 
     while (true) {
       const response = result.response;
       const functionCalls = response.functionCalls();
